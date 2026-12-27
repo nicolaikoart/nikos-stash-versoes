@@ -1,0 +1,28 @@
+name: Testar e publicar
+on:
+  push:
+    branches: [pacote]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Juntar e conferir
+        shell: bash
+        run: |
+          V=$(node -p "require('./pacote/versao.json').versao"); echo "V=$V" >> "$GITHUB_ENV"; mkdir saida; cat pacote/parte-* > "saida/NikosStash-$V.zip"; cp pacote/versao.json saida/
+          [ "$(sha256sum "saida/NikosStash-$V.zip" | cut -d' ' -f1)" = "$(node -p "require('./pacote/versao.json').sha256")" ]
+      - name: Testar no Windows
+        shell: bash
+        run: bash teste/testar.sh "saida/NikosStash-$V.zip"
+      - name: Publicar
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          node -e "const v=require('./pacote/versao.json');require('fs').writeFileSync('notas.md',v.notas.map((x)=>'- '+x).join('\n'))"
+          gh release create "v$V" "saida/NikosStash-$V.zip" saida/versao.json --target main --title "Niko's Stash $V" --notes-file notas.md --latest
