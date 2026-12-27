@@ -10,7 +10,7 @@ for modo in boa fechar quebrada; do
   export TESTE_DIR="$W" OVERLAY_DADOS="$W/dados" OVERLAY_TESTE="$(cygpath -m "$A")/usar.js" OVERLAY_ATUALIZA='{"casa":"http://127.0.0.1:8977"}'
   (cd "$P" && timeout 300 ./NikosStash.exe > "$T/saida.txt" 2>&1)
   if [ "$modo" = fechar ]; then sleep 5; for i in $(seq 60); do [ -f "$P/resources/sou-a-velha.txt" ] || break; sleep 1; done; sleep 8; (cd "$P" && timeout 120 ./NikosStash.exe >> "$T/saida.txt" 2>&1); else for i in $(seq 200); do grep -q FINAL "$T/log.txt" 2>/dev/null && break; sleep 1; done; sleep 6; fi
-  kill $S 2>/dev/null; echo "=== $modo"; cat "$T/log.txt"; ls "$P" | tr '\n' ' '; echo; cat "$T/dados/atualizacao.json" 2>/dev/null; tail -5 "$T/saida.txt"
+  kill $S 2>/dev/null; echo "=== $modo"; cat "$T/log.txt"; ls "$P" | tr '\n' ' '; echo; cat "$T/dados/atualizacao.json" 2>/dev/null; tail -25 "$T/saida.txt"
   case $modo in quebrada) quer="FINAL velha liga=Standard anterior=false meu=true";; *) quer="FINAL nova liga=Standard anterior=true meu=true";; esac
   if grep -q "$quer" "$T/log.txt" && grep -q "WINDOWS ok" "$T/log.txt"; then echo "OK $modo"; else echo "FALHOU $modo: esperava $quer"; falhou=1; fi
   if [ "$modo" = boa ]; then L="$(grep TECLAS "$T/log.txt")"; echo "$L" | grep -q "+46" && echo "$L" | grep -q -- "-46" && ! echo "$L" | grep -qE "[+]56|[+]3640" || { echo "FALHOU teclas"; falhou=1; }; fi
