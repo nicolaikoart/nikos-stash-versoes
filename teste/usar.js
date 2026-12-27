@@ -4,10 +4,11 @@ module.exports = async (a) => {
   const modo = fs.readFileSync(path.join(D, 'modo'), 'utf8').trim(); const pasta = path.dirname(process.execPath); const velha = fs.existsSync(path.join(process.resourcesPath, 'sou-a-velha.txt')); log(`ABRIU ${velha ? 'velha' : 'nova'}`)
   const w = a.planejar.webContents; const js = (s) => w.executeJavaScript(s)
   try {
-    await esp(6000); const ja = path.join(D, 'ja'); if (fs.existsSync(ja)) { log(`FINAL ${velha ? 'velha' : 'nova'} liga=${a.dados().perfil().liga} anterior=${fs.existsSync(path.join(pasta, '_anterior'))} meu=${fs.existsSync(path.join(pasta, 'meu.txt'))}`); a.app.quit(); return }
+    await esp(6000); const ja = path.join(D, 'ja'); if (fs.existsSync(ja)) { log(`FINAL ${velha ? 'velha' : 'nova'} liga=${a.dados().perfil().liga} anterior=${fs.existsSync(path.join(pasta, '_anterior'))} meu=${fs.existsSync(path.join(pasta, 'meu.txt'))}`); log('SAIR'); a.app.quit(); return }
     fs.writeFileSync(ja, ''); const J = require(path.join(process.resourcesPath, 'app.asar', 'lib', 'jogo.js')); log('WINDOWS ' + (J.erro() || 'ok'))
-    if (modo === 'boa') { // as teclas da cópia: C apertado e solto, e nada de Alt
+    if (modo === 'teclas') { // as teclas da cópia: C apertado e solto, e nada de Alt
 const C = () => J.apertada(0x43); const alt = () => J.apertada(0x12); const s = J.apertarCopia(false); await esp(80); const d = [C(), J.apertada(0x11), alt()]; s(); await esp(80); const f = [C(), J.apertada(0x11), alt()]; const s2 = J.apertarCopia(false); await esp(600); s2(); log('TECLAS ' + JSON.stringify([d, f, [C(), J.apertada(0x11), alt()]]))
+      a.app.quit(); return
     }
     a.M.liga('Standard'); await esp(300)
     a.motor.ligar(); await esp(12000); log('MOTOR ' + (a.motor.f && a.motor.f.exitCode == null ? 'aberto' : 'fechado')) // o motor aberto segura arquivos da pasta: é o caso difícil

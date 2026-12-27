@@ -17,8 +17,29 @@ jobs:
         run: |
           V=$(node -p "require('./pacote/versao.json').versao"); echo "V=$V" >> "$GITHUB_ENV"; mkdir saida; cat pacote/parte-* > "saida/NikosStash-$V.zip"; cp pacote/versao.json saida/
           [ "$(sha256sum "saida/NikosStash-$V.zip" | cut -d' ' -f1)" = "$(node -p "require('./pacote/versao.json').sha256")" ]
-      - name: Testar no Windows
+      - name: Atualizar e reabrir
         shell: bash
+        timeout-minutes: 9
+        if: ${{ !cancelled() }}
+        env: { MODOS: boa }
+        run: bash teste/testar.sh "saida/NikosStash-$V.zip"
+      - name: Atualizar ao fechar
+        shell: bash
+        timeout-minutes: 9
+        if: ${{ !cancelled() }}
+        env: { MODOS: fechar }
+        run: bash teste/testar.sh "saida/NikosStash-$V.zip"
+      - name: Versão que não abre volta sozinha
+        shell: bash
+        timeout-minutes: 9
+        if: ${{ !cancelled() }}
+        env: { MODOS: quebrada }
+        run: bash teste/testar.sh "saida/NikosStash-$V.zip"
+      - name: Teclas do Ctrl+D
+        shell: bash
+        timeout-minutes: 9
+        if: ${{ !cancelled() }}
+        env: { MODOS: teclas }
         run: bash teste/testar.sh "saida/NikosStash-$V.zip"
       - name: Publicar
         shell: bash
