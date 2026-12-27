@@ -4,7 +4,7 @@ module.exports = async (a) => {
   const modo = fs.readFileSync(path.join(D, 'modo'), 'utf8').trim(); const pasta = path.dirname(process.execPath); const velha = fs.existsSync(path.join(process.resourcesPath, 'sou-a-velha.txt')); log(`ABRIU ${velha ? 'velha' : 'nova'}`)
   const w = a.planejar.webContents; const js = (s) => w.executeJavaScript(s)
   try {
-    await esp(6000); const ja = path.join(D, 'ja'); if (fs.existsSync(ja)) { log(`FINAL ${velha ? 'velha' : 'nova'} liga=${a.dados().perfil().liga} anterior=${fs.existsSync(path.join(pasta, '_anterior'))} meu=${fs.existsSync(path.join(pasta, 'meu.txt'))}`); log('SAIR'); a.app.quit(); return }
+    await esp(6000); const ja = path.join(D, 'ja'); if (fs.existsSync(ja)) { await esp(12000); log('LIMPO ' + !fs.existsSync(path.join(process.env.OVERLAY_DADOS, 'atualizacao'))); log(`FINAL ${velha ? 'velha' : 'nova'} liga=${a.dados().perfil().liga} anterior=${fs.existsSync(path.join(pasta, '_anterior'))} meu=${fs.existsSync(path.join(pasta, 'meu.txt'))}`); log('SAIR'); a.app.quit(); return }
     fs.writeFileSync(ja, ''); const J = require(path.join(process.resourcesPath, 'app.asar', 'lib', 'jogo.js')); log('WINDOWS ' + (J.erro() || 'ok'))
     if (modo === 'teclas') { // a cópia do Ctrl+D: C apertado até chegar, solto no fim, nada de Alt. Só aperta com a janela do programa na frente
       const { clipboard, app } = require('electron'); a.planejar.show(); a.planejar.moveTop(); app.focus({ steal: true }); a.planejar.focus(); await esp(1500); const titulo = J.tituloNaFrente(); log('NA FRENTE ' + titulo)
