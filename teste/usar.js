@@ -7,7 +7,7 @@ module.exports = async (a) => {
     await esp(6000); const ja = path.join(D, 'ja'); if (fs.existsSync(ja)) { log(`FINAL ${velha ? 'velha' : 'nova'} liga=${a.dados().perfil().liga} anterior=${fs.existsSync(path.join(pasta, '_anterior'))} meu=${fs.existsSync(path.join(pasta, 'meu.txt'))}`); a.app.quit(); return }
     fs.writeFileSync(ja, ''); const J = require(path.join(process.resourcesPath, 'app.asar', 'lib', 'jogo.js')); log('WINDOWS ' + (J.erro() || 'ok'))
     if (modo === 'boa') { // as teclas da cópia: C apertado e solto, e nada de Alt
-      const { uIOhook } = require(path.join(process.resourcesPath, 'app.asar', 'node_modules', 'uiohook-napi')); const t = []; const f = (n) => (e) => t.push(n + e.keycode); uIOhook.on('keydown', f('+')); uIOhook.on('keyup', f('-')); uIOhook.start(); await esp(800); const s = J.apertarCopia(false); await esp(60); s(); await esp(300); uIOhook.stop(); log('TECLAS ' + t.join(' '))
+const C = () => J.apertada(0x43); const alt = () => J.apertada(0x12); const s = J.apertarCopia(false); await esp(80); const d = [C(), J.apertada(0x11), alt()]; s(); await esp(80); const f = [C(), J.apertada(0x11), alt()]; const s2 = J.apertarCopia(false); await esp(600); s2(); log('TECLAS ' + JSON.stringify([d, f, [C(), J.apertada(0x11), alt()]]))
     }
     a.M.liga('Standard'); await esp(300)
     a.motor.ligar(); await esp(12000); log('MOTOR ' + (a.motor.f && a.motor.f.exitCode == null ? 'aberto' : 'fechado')) // o motor aberto segura arquivos da pasta: é o caso difícil
