@@ -17,6 +17,6 @@ for modo in ${MODOS:-boa fechar quebrada teclas}; do H "começa $modo"
   kill $S $K 2>/dev/null; taskkill //F //IM NikosStash.exe > /dev/null 2>&1; echo "=== $modo"; cat "$T/log.txt"; ls "$P" | tr '\n' ' '; echo; cat "$T/dados/atualizacao.json" 2>/dev/null; tail -25 "$T/saida.txt"
   case $modo in teclas) quer="WINDOWS ok";; quebrada) quer="FINAL velha liga=Standard anterior=false meu=true";; *) quer="FINAL nova liga=Standard anterior=true meu=true";; esac
   if grep -q "$quer" "$T/log.txt" && grep -q "WINDOWS ok" "$T/log.txt"; then echo "OK $modo"; else echo "FALHOU $modo: esperava $quer"; falhou=1; fi
-  if [ "$modo" = teclas ]; then grep -qF 'TECLAS [[true,true,false],[false,false,false],[false,false,false]]' "$T/log.txt" || { echo "FALHOU teclas"; falhou=1; }; fi
+  if [ "$modo" = teclas ]; then grep -qF 'TECLAS [[true,true,false],[false,false,false],[false,false,false]] copiou de verdade' "$T/log.txt" || { echo "FALHOU teclas"; falhou=1; }; fi
 done
 exit $falhou
