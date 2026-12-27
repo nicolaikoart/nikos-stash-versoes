@@ -18,5 +18,6 @@ for modo in ${MODOS:-boa fechar quebrada teclas}; do H "começa $modo"
   case $modo in teclas) quer="WINDOWS ok";; quebrada) quer="FINAL velha liga=Standard anterior=false meu=true";; *) quer="FINAL nova liga=Standard anterior=true meu=true";; esac
   if grep -q "$quer" "$T/log.txt" && grep -q "WINDOWS ok" "$T/log.txt"; then echo "OK $modo"; else echo "FALHOU $modo: esperava $quer"; falhou=1; fi
   if [ "$modo" = teclas ]; then grep -qF 'TECLAS [[true,true,false],[false,false,false],[false,false,false]] copiou de verdade' "$T/log.txt" || { echo "FALHOU teclas"; falhou=1; }; fi
+  echo "processos: $(tasklist | wc -l) do programa: $(tasklist | grep -ciE 'NikosStash|luajit') lista: $(tasklist | awk '{print $1}' | sort | uniq -c | sort -rn | head -12 | tr -s ' ' | tr '\n' ',')"
 done
 exit $falhou
