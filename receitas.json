@@ -1,0 +1,67 @@
+{
+ "formato": 1,
+ "atualizado": "2026-12-28",
+ "receitas": [
+  {
+   "id": "arma-fisica", "nome": "Arma física", "base": "Ornate Knife", "imagem": "Obsidian Dagger", "ilvl": 82, "peca": ["arma", "armas", "f"], "raridade": "Magic",
+   "comeca": "arma mágica com 140% ou mais de {Physical Damage|dano físico}",
+   "fonte": { "nome": "Paintmaster, Mobalytics", "data": "dez/2026", "url": "https://mobalytics.gg/poe-2/profile/paintmaster/guides/recoup-chronomancer-gear-crafting-guide" },
+   "inicial": { "mod": "140% increased Physical Damage", "sozinho": true },
+   "chance": { "sorteio": 2, "lado": "s", "minimo": 35, "bons": ["#% increased attack speed", "#% increased critical hit chance", "#% to critical damage bonus", "# to level of all melee skills"] },
+   "certoQuando": "ter 1 sufixo bom", "chanceCurta": "com 1 sufixo bom",
+   "pronta": { "mods": ["140% increased Physical Damage"], "grupos": [["Adds 16 to 28 Physical Damage"], ["17% increased Attack Speed", "37% increased Critical Hit Chance", "+17% to Critical Damage Bonus", "+2 to Level of all Melee Skills"]] },
+   "passos": [
+    { "tipo": "conferir", "titulo": "Confira a arma", "texto": "Precisa ser mágica, item level 82 ou mais, com 140% ou mais de {Physical Damage|dano físico} e <b>nenhum outro atributo</b>. Os preços são de {Ornate Knife}, mas o passo a passo vale para qualquer adaga. Aperte Ctrl+D nela: o programa diz se serve.", "carta": { "raro": false, "linhas": ["145% increased Physical Damage"], "vazio": "sufixo vazio" } },
+    { "itens": [["Greater Essence of Abrasion", 1]], "quando": [{ "r": "Magic" }], "chance": 1, "titulo": "Use 1 {Greater Essence of Abrasion}", "texto": "A arma vira rara e ganha dano físico.", "carta": { "sub": "2 prefixos", "linhas": ["145% increased Physical Damage", "Adds 20 to 35 Physical Damage"] } },
+    { "itens": [["Preserved Jawbone", 1]], "omens": ["Omen of Sinistral Necromancy"], "quando": [{ "r": "Rare", "p": 2, "s": 0, "escondido": false }], "titulo": "Ative o {Omen of Sinistral Necromancy} e use 1 {Preserved Jawbone}", "texto": "Entra um prefixo escondido. <b>Não revele ainda.</b> Com os 3 prefixos ocupados, os orbs do passo 4 só podem cair em sufixo.", "curto": "Não revele ainda. Se você já usou, vá para o passo 4.", "carta": { "sub": "3 prefixos", "linhas": ["145% increased Physical Damage", "Adds 20 to 35 Physical Damage"], "escondido": "prefixo escondido" } },
+    { "itens": [["Greater Exalted Orb", 2]], "umPorVez": true, "sorteia": true, "quando": [{ "r": "Rare", "p": 2, "s": 0, "escondido": true }, { "r": "Rare", "p": 2, "s": 1 }], "titulo": "Use 2 {Greater Exalted Orb}", "texto": "Entram 2 sufixos ao acaso. Bons: {Attack Speed|velocidade de ataque}, {Critical Hit Chance|chance de golpe crítico}, {Critical Damage Bonus|bônus de dano crítico} e {Melee Skills|nível de habilidades corpo a corpo}. Os dois bons ao mesmo tempo: cerca de 1 em 17.", "curto": "Um de cada vez, até ter 2 sufixos.", "carta": { "sub": "3 prefixos e 2 sufixos", "linhas": ["145% increased Physical Damage", "Adds 20 to 35 Physical Damage", "18% increased Attack Speed", "+38 to Dexterity"], "escondido": "prefixo escondido" } },
+    { "acao": "Revele no Well of Souls", "icone": "olho", "quando": [{ "r": "Rare", "p": 2, "s": 2 }], "titulo": "Revele no Well of Souls", "texto": "Escolha 1 de 3. O melhor é {Physical Damage com Accuracy|dano físico com precisão}. Não sei a chance dele aparecer.", "curto": "Escolha 1 de 3. O melhor é {Physical Damage com Accuracy|dano físico com precisão}.", "carta": { "sub": "pronta", "linhas": ["145% increased Physical Damage", "Adds 20 to 35 Physical Damage", "70% increased Physical Damage", "+120 to Accuracy Rating", "18% increased Attack Speed", "+38 to Dexterity"] } },
+    { "tipo": "vender", "quando": [{ "r": "Rare", "p": 3, "s": 2 }], "titulo": "Venda", "texto": "Aperte Ctrl+D para ver o preço da hora. Se não saiu nenhum sufixo bom, anuncie barata e recomece com outra arma." }
+   ],
+   "falhou": "Não saiu nenhum sufixo bom. Anuncie barata e recomece com outra arma.",
+   "avisos": ["Não some a {Perfect Essence of Battle} aqui: a peça só aceita 1 atributo de essence, e a {Greater Essence of Abrasion} já ocupa. Só daria com a {Astrid's Creativity}, que tem limite de 1."]
+  },
+  {
+   "id": "sceptre-5", "nome": "Sceptre +4 virando +5 Minion Skills", "base": "Rattling Sceptre", "ilvl": 1, "peca": ["sceptre", "sceptres", "m"], "raridade": "Rare",
+   "comeca": "sceptre raro com +4 {Minion Skills|nas habilidades de lacaio}",
+   "fonte": { "nome": "BugFreeGG", "data": "10/12/2026", "url": "https://bugfree.gg/guides/poe2-crafting-tricks-1-0" },
+   "inicial": { "mod": "+4 to Level of all Minion Skills", "exato": 4 },
+   "chance": { "valor": 0.2 },
+   "certoQuando": "virar +5 · do guia", "chanceNota": "não tem volta: depois não dá para mexer mais",
+   "pronta": { "mods": ["+5 to Level of all Minion Skills"] },
+   "passos": [
+    { "tipo": "conferir", "titulo": "Confira o sceptre", "texto": "Precisa ser raro, com exatamente +4 {to Level of all Minion Skills|ao nível de todas as habilidades de lacaio}, e <b>não pode ser corrompido nem santificado</b>. Aperte Ctrl+D nele: o programa diz se serve.", "carta": { "raro": true, "linhas": ["+4 to Level of all Minion Skills"], "resto": "os outros atributos dele" } },
+    { "itens": [["Divine Orb", 1]], "omens": ["Omen of Sanctification"], "sorteia": true, "quando": [{ "r": "Rare", "santo": false, "valor": 4 }], "titulo": "Ative o {Omen of Sanctification} e use 1 {Divine Orb}", "texto": "Cada atributo é multiplicado por um número sorteado de 0,78 a 1,22. O +4 pode virar +5, continuar +4 ou cair para +3, e os outros atributos também mudam. <b>Não tem volta:</b> depois disso nada mais funciona nele.", "curto": "Não tem volta: pode virar +5, ficar +4 ou cair para +3.", "carta": { "sub": "santificado", "linhas": ["+5 to Level of all Minion Skills"], "resto": "os outros mudam até 22%" } },
+    { "tipo": "vender", "quando": [{ "santo": true }, { "valorMin": 5 }], "titulo": "Venda", "texto": "Aperte Ctrl+D para ver o preço da hora. O guia diz que o que continua +4 costuma vender perto do que custou. O que caiu para +3 vale menos." }
+   ],
+   "falhou": "Não virou +5. Anuncie pelo preço da hora e recomece com outro sceptre.",
+   "certo": { "valorMin": 5 }, "revende": true,
+   "avisos": ["A chance de 1 em 5 é a do BugFreeGG. Os sites não concordam sobre como o jogo arredonda o +4, então ela pode ser outra."]
+  },
+  {
+   "id": "luvas-es", "nome": "Luvas de ES com Attack Speed", "base": "Vaal Gloves", "ilvl": 75, "peca": ["luva", "luvas", "f"], "raridade": "Magic",
+   "comeca": "luva mágica com {Attack Speed e ES|velocidade de ataque e escudo de energia}",
+   "fonte": { "nome": "Paintmaster, Mobalytics", "data": "dez/2026", "url": "https://mobalytics.gg/poe-2/profile/paintmaster/guides/recoup-chronomancer-gear-crafting-guide" },
+   "inicial": { "mod": "11% increased Attack Speed", "grupos": [["56% increased Energy Shield", "+36 to maximum Energy Shield"]] },
+   "chance": null, "chanceNota": "nem o guia diz", "certoQuando": "nem o guia diz",
+   "pronta": { "mods": ["11% increased Attack Speed"], "grupos": [["56% increased Energy Shield", "+36 to maximum Energy Shield"], ["+31% to Fire Resistance", "+31% to Cold Resistance", "+31% to Lightning Resistance"]], "nota": "luva simples: sem contar os 3 atributos sorteados" },
+   "passos": [
+    { "tipo": "conferir", "titulo": "Confira a luva", "texto": "Precisa ser mágica, item level 75 ou mais, com {Attack Speed|velocidade de ataque} de 11% ou mais e {Energy Shield|escudo de energia}. Aperte Ctrl+D nela: o programa diz se serve.", "carta": { "raro": false, "linhas": ["12% increased Attack Speed", "60% increased Energy Shield"] } },
+    { "itens": [["Greater Essence of Insulation", 1]], "quando": [{ "r": "Magic", "p": 1, "s": 1 }], "chance": 1, "titulo": "Use 1 {Greater Essence of Insulation}", "texto": "A luva vira rara e ganha resistência a fogo. Também servem {Greater Essence of Thawing} (gelo) e {Greater Essence of Grounding} (raio).", "carta": { "sub": "1 prefixo e 2 sufixos", "linhas": ["12% increased Attack Speed", "60% increased Energy Shield", "+33% to Fire Resistance"] } },
+    { "itens": [["Preserved Rib", 1]], "omens": ["Omen of Dextral Necromancy"], "quando": [{ "r": "Rare", "p": 1, "s": 2, "escondido": false }], "titulo": "Ative o {Omen of Dextral Necromancy} e use 1 {Preserved Rib}", "texto": "Entra um sufixo escondido. <b>Não revele ainda.</b> Com os 3 sufixos ocupados, o orb do passo 4 só pode cair em prefixo.", "curto": "Não revele ainda. Se você já usou, vá para o passo 4.", "carta": { "sub": "1 prefixo e 3 sufixos", "linhas": ["12% increased Attack Speed", "60% increased Energy Shield", "+33% to Fire Resistance"], "escondido": "sufixo escondido" } },
+    { "itens": [["Perfect Exalted Orb", 1]], "omens": ["Omen of Greater Exaltation"], "quando": [{ "r": "Rare", "p": 1, "s": 2, "escondido": true }, { "r": "Rare", "p": 2, "s": 2 }], "titulo": "Ative o {Omen of Greater Exaltation} e use 1 {Perfect Exalted Orb}", "texto": "Entram 2 prefixos ao acaso, de nível alto. É o orb mais caro da receita.", "curto": "Entram 2 prefixos ao acaso.", "carta": { "sub": "3 prefixos e 3 sufixos", "linhas": ["12% increased Attack Speed", "60% increased Energy Shield", "+33% to Fire Resistance", "+48 to maximum Energy Shield", "+110 to maximum Life"], "escondido": "sufixo escondido" } },
+    { "itens": [], "omens": ["Omen of Abyssal Echoes"], "acao": "Revele no Well of Souls", "icone": "olho", "quando": [{ "r": "Rare", "p": 3, "s": 2 }], "titulo": "Ative o {Omen of Abyssal Echoes} e revele no Well of Souls", "texto": "Escolha 1 de 3. Se nenhum servir, o omen deixa sortear os 3 de novo uma vez.", "curto": "Escolha 1 de 3. Se nenhum servir, sorteie de novo uma vez.", "carta": { "sub": "pronta", "linhas": ["12% increased Attack Speed", "60% increased Energy Shield", "+33% to Fire Resistance", "+48 to maximum Energy Shield", "+110 to maximum Life", "+32% to Cold Resistance"] } },
+    { "tipo": "vender", "quando": [{ "r": "Rare", "p": 3, "s": 3 }], "titulo": "Venda", "texto": "Aperte Ctrl+D para ver o preço da hora e anuncie por ele. Não gaste mais nada nela." }
+   ],
+   "falhou": "",
+   "avisos": ["Cada tentativa é cara e ninguém publicou a chance. Não faça para lucrar antes de ver por quanto luvas parecidas vendem."]
+  }
+ ],
+ "fora": [
+  { "nome": "Botas 30% com Essence of Hysteria", "materiais": ["Essence of Hysteria", "Omen of Sinistral Crystallisation"], "comparar": "Botas de 35% + 2 resistências altas", "comparaTexto": "Uma pronta, de 35% com 2 resistências altas, sai por", "fonte": { "nome": "Mobalytics", "data": "11/12", "url": "https://mobalytics.gg/poe-2/guides/ssf-crafting" } },
+  { "nome": "Cintos em lote", "motivo": "O autor diz que só funciona nos primeiros 2 ou 3 dias da liga.", "fonte": { "nome": "Unstoppable", "data": "13/12", "url": "https://unstoppablepoe.com/en/guides/craft-belts/" } },
+  { "nome": "Amuleto +3 com Spirit", "motivo": "A peça inicial custa de 80 a 200 div.", "fonte": { "nome": "Guides Factory", "data": "7/12", "url": "https://guides-factory.com/guides/poe2-amulet-crafting-guide" } },
+  { "nome": "Waystones para vender", "motivo": "Os omens que davam lucro saíram do jogo.", "fonte": { "nome": "ConquestCapped", "data": "28/12", "url": "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/" } },
+  { "nome": "Tablets", "motivo": "Vende bem, mas o guia não dá passos exatos nem preço de venda.", "fonte": { "nome": "ConquestCapped", "data": "28/12", "url": "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/" } }
+ ]
+}
