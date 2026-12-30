@@ -1,0 +1,9 @@
+{
+ "versao": "0.56.0",
+ "sha256": "29b71033f8ef41109751499077af03e68b2da0e74699eb49166fdc302c20cc87",
+ "tamanho": 172596229,
+ "notas": [
+  "F6 na lista do Currency Exchange (I Have e I Want): mostra o preço de cada item, o total do que você tem em dourado, os 3 que mais valem e a soma da parte visível.",
+  "Rolar a lista ou clicar faz as etiquetas sumirem. Aperte F6 de novo para ler a parte nova."
+ ]
+}
